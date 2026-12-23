@@ -372,6 +372,18 @@
   .project-link.secondary:hover { color: var(--black); border-color: var(--black); }
   .project-links { display: flex; gap: 0; margin-top: 14px; }
 
+  .project-group-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--black);
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .project-group-title:first-of-type { margin-top: 0; }
+  .project-group-title span { color: var(--muted); font-size: 16px; }
+
   /* SKILLS */
   .skills-grid {
     display: grid;
@@ -757,6 +769,7 @@
   <div class="section-title">Projects</div>
   <p class="section-sub">Real financial data, real analysis. Projects are being built progressively — check back as new ones are added.</p>
 
+  <h3 class="project-group-title">Live <span>(5)</span></h3>
   <div class="projects-grid">
 
     <!-- Project 1 -->
@@ -817,19 +830,6 @@
       </div>
     </div>
 
-    <!-- Project 4 -->
-    <div class="project-card">
-      <div class="project-status status-wip">WIP</div>
-      <div class="project-title">Finished Product Unit Cost — Root Cause Investigation</div>
-      <div class="project-desc">Monthly root cause analysis of % change in finished product unit cost — decomposing variance into batch data (material consumption, resource usage) and expense data (overhead allocation) to identify and explain cost drivers at the product level.</div>
-      <div class="project-tags">
-        <span class="project-tag">Power BI</span>
-        <span class="project-tag">Oracle EBS</span>
-        <span class="project-tag">Cost Accounting</span>
-        <span class="project-tag">Variance Analysis</span>
-      </div>
-    </div>
-
     <!-- Project 5 — Batch Analysis -->
     <div class="project-card">
       <div class="project-status status-live">Live</div>
@@ -851,28 +851,6 @@
       </div>
     </div>
 
-    <!-- Geo Sales Map -->
-    <div class="project-card">
-      <div class="project-status status-wip">WIP</div>
-      <div class="project-title">Vietnam Geographic Sales Analysis — Interactive Map</div>
-      <div class="project-desc">
-        End-to-end geographic pipeline processing 67M+ transaction rows (Jan 2020–Mar 2026) across 74 months and 63 provinces. Python ETL parses free-text Vietnamese customer addresses via regex → province keyword scan → district alias fallback, achieving 99.0% match rate. Visualised as an interactive choropleth with a timeline scrubber, province drill-down to district level, revenue intensity colour scale, and annotated trend sparkline. Key finding: South region = 51% of national revenue; HCM City alone = 30%; top 5 provinces = 62%.
-      </div>
-      <div class="project-tags">
-        <span class="project-tag">Python</span>
-        <span class="project-tag">ETL Pipeline</span>
-        <span class="project-tag">Address Parsing</span>
-        <span class="project-tag">67M+ rows</span>
-        <span class="project-tag">HTML / JS</span>
-        <span class="project-tag">Choropleth</span>
-        <span class="project-tag">Geo Analysis</span>
-      </div>
-      <div class="project-links">
-        <a href="projects/geo-sales-map/index.html" class="project-link" target="_blank">Live Map →</a>
-        <a href="https://github.com/ParfaitAmour1814/ParfaitAmour1814.github.io/tree/main/projects/geo-sales-map" class="project-link secondary" target="_blank">GitHub</a>
-      </div>
-    </div>
-
     <!-- KAC Classification -->
     <div class="project-card">
       <div class="project-status status-live">Live</div>
@@ -891,6 +869,64 @@
       <div class="project-links">
         <a href="https://ParfaitAmour1814.github.io/projects/kac-classification/" class="project-link" target="_blank">Live Page →</a>
         <a href="https://github.com/ParfaitAmour1814/ParfaitAmour1814.github.io/tree/main/projects/kac-classification" class="project-link secondary" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="project-group-title">Work in Progress <span>(3)</span></h3>
+  <div class="projects-grid">
+
+    <!-- Project 4 -->
+    <div class="project-card">
+      <div class="project-status status-wip">WIP</div>
+      <div class="project-title">Finished Product Unit Cost — Root Cause Investigation</div>
+      <div class="project-desc">Monthly root cause analysis of % change in finished product unit cost — decomposing variance into batch data (material consumption, resource usage) and expense data (overhead allocation) to identify and explain cost drivers at the product level.</div>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">Oracle EBS</span>
+        <span class="project-tag">Cost Accounting</span>
+        <span class="project-tag">Variance Analysis</span>
+      </div>
+    </div>
+
+    <!-- Geo Sales Map -->
+    <div class="project-card">
+      <div class="project-status status-wip">WIP</div>
+      <div class="project-title">Vietnam Geographic Sales Analysis — Interactive Map</div>
+      <div class="project-desc">
+        End-to-end geographic pipeline processing 67M+ transaction rows (Jan 2020–Mar 2026) across 74 months and 63 provinces. Python ETL parses free-text Vietnamese customer addresses via regex → province keyword scan → district alias fallback, achieving 99.0% match rate. Visualised as an interactive choropleth with a timeline scrubber, province drill-down to district level, revenue intensity colour scale, and annotated trend sparkline. Key finding: South region = 51% of national revenue; HCM City alone = 30%; top 5 provinces = 62%.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">ETL Pipeline</span>
+        <span class="project-tag">Address Parsing</span>
+        <span class="project-tag">67M+ rows</span>
+        <span class="project-tag">HTML / JS</span>
+        <span class="project-tag">Choropleth</span>
+        <span class="project-tag">Geo Analysis</span>
+      </div>
+      <div class="project-links">
+        <a href="https://ParfaitAmour1814.github.io/projects/geo-sales-map/" class="project-link" target="_blank">Live Map →</a>
+        <a href="https://github.com/ParfaitAmour1814/ParfaitAmour1814.github.io/tree/main/projects/geo-sales-map" class="project-link secondary" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Coffee Price Pass-Through -->
+    <div class="project-card">
+      <div class="project-status status-wip">WIP</div>
+      <div class="project-title">Coffee Price Pass-Through: London to Vietnam</div>
+      <div class="project-desc">
+        Studying how fast and how fully ICE London robusta price moves reach Vietnam's domestic coffee price. Planned: daily data collection, medallion pipeline, correlation and cointegration tests, and ARIMA forecasting against a naive baseline. Current stage: setup and data sourcing.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Web Scraping</span>
+        <span class="project-tag">Medallion</span>
+        <span class="project-tag">Time Series</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/ParfaitAmour1814/ParfaitAmour1814.github.io/tree/main/projects/coffee-price-pass-through" class="project-link" target="_blank">View on GitHub →</a>
       </div>
     </div>
 
