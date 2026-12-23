@@ -480,7 +480,8 @@
   }
   .cert-link:hover { color: var(--black); }
   .cert-grid.in-progress {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
     margin-bottom: 16px;
   }
   .cert-courses {
@@ -1049,6 +1050,42 @@
   <p class="section-sub">Recent certifications focused on data analytics, BI, data engineering, and AI — building on a finance foundation.</p>
 
   <div class="cert-grid in-progress">
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#EEF2FF">🤖</div>
+      <div>
+        <div class="cert-status">In progress</div>
+        <div class="cert-name">Microsoft Certified: Machine Learning Operations Engineer Associate (AI-300)</div>
+        <div class="cert-issuer">Microsoft</div>
+        <div class="cert-date">Exam scheduled Feb 28, 2027</div>
+        <div class="cert-skills">
+          <span class="cert-skill">MLOps</span>
+          <span class="cert-skill">GenAIOps</span>
+          <span class="cert-skill">Azure Machine Learning</span>
+          <span class="cert-skill">Microsoft Foundry</span>
+          <span class="cert-skill">GitHub Actions</span>
+          <span class="cert-skill">Infrastructure as Code (Bicep)</span>
+          <span class="cert-skill">Model Lifecycle</span>
+          <span class="cert-skill">Generative AI Observability</span>
+        </div>
+        <a href="https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/" class="cert-link" target="_blank" rel="noopener">View certification →</a>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#EFF6FF">🧠</div>
+      <div>
+        <div class="cert-status">In progress · 0 of 5 courses completed</div>
+        <div class="cert-name">Microsoft AI &amp; ML Engineering Professional Certificate</div>
+        <div class="cert-issuer">Microsoft · Coursera</div>
+        <ul class="cert-courses">
+          <li><span>1. Foundations of AI and Machine Learning</span><span class="pending">In progress</span></li>
+          <li><span>2. AI and ML Algorithms and Techniques</span><span class="pending">Not started</span></li>
+          <li><span>3. Building Intelligent Troubleshooting Agents</span><span class="pending">Not started</span></li>
+          <li><span>4. Microsoft Azure for AI and Machine Learning</span><span class="pending">Not started</span></li>
+          <li><span>5. Advanced AI and ML Techniques and Capstone</span><span class="pending">Not started</span></li>
+        </ul>
+        <a href="https://www.coursera.org/professional-certificates/microsoft-ai-and-ml-engineering" class="cert-link" target="_blank" rel="noopener">View program →</a>
+      </div>
+    </div>
     <div class="cert-card">
       <div class="cert-icon" style="background:#FFF7ED">📊</div>
       <div>
