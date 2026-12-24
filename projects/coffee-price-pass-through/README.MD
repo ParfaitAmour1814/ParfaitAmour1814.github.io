@@ -9,4 +9,23 @@ In this case, the specification will be as follow:
 
 As im working mainly on Fabric, data set will be uploaded here and then copy to a public API on Fabric for Medalion storage and Analysic.
 
-(.. To be continued)
+
+PRELIMINARY FINDINGS
+
+Data collected: 525 days, in pairs, for 2 markets, November 2024 to December 2026. Each Dak Lak price is matched to the last London robusta close before it.
+
+![London futures vs Dak Lak price](docs/london_vs_daklak.png)
+
+| Test | Result |
+|---|---|
+| Return correlation with the previous London close | 0.85 |
+| Return correlation with earlier closes (1 to 5 back) | about 0 |
+| Domestic move for a 1% London move (same lag) | about 0.65% |
+| Daily domestic movement explained (lags 0–3) | 72% |
+| Cointegration without exchange rate | not established (p = 0.12) |
+
+**Takeaway:** London moves show up in the next Dak Lak quote, with no clear extra effect in later days.
+
+**Limitations:** about two years of data, London is a continuous futures series with contract rolls, and USD/VND is not yet included.
+
+**Next:** walk-forward forecasting against a naive baseline, then retest with USD/VND.
