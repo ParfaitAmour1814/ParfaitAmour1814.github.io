@@ -29,3 +29,24 @@ Data collected: 525 days, in pairs, for 2 markets, November 2024 to December 202
 **Limitations:** about two years of data, London is a continuous futures series with contract rolls, and USD/VND is not yet included.
 
 **Next:** walk-forward forecasting against a naive baseline, then retest with USD/VND.
+
+## Data
+| Series | Unit | Source | Status |
+|---|---|---|---|
+| London robusta futures | USD/tonne | Investing.com (manual download) | Nov 2024 to Dec 2026 |
+| Dak Lak robusta (green bean) | VND/kg | chocaphe.vn | Nov 2024 to Dec 2026 |
+| Exchange rate | VND per USD | To choose | Not started |
+
+Raw data is not included in this repository.
+
+## Plan
+- [ ] Ingestion: daily scraper and API pull
+- [ ] Medallion layers (bronze, silver, gold): local first, then Fabric
+- [x] Analysis: returns correlation, stationarity, cointegration (first pass, without exchange rate)
+- [ ] Forecasting: naive baseline vs ARIMA/ARIMAX, walk-forward validation
+- [ ] Optional: machine learning model
+- [ ] Write up findings
+
+## Progress log
+- 2026-12-23: project set up, collected domestic price history
+- 2026-12-24: first London vs Dak Lak correlation and lag analysis
