@@ -11,7 +11,7 @@
   --y:#E8B800;--yd:#A07800;--yl:#FFF8DC;
   --blk:#0D0D0D;--wht:#FAFAFA;--mid:#555;--muted:#999;--border:#E0E0E0;--light:#F5F5F0;
   --s0:#2471A3;--s1:#27AE60;--s2:#E67E22;--s3:#C0392B;--s4:#8E44AD;--s5:#4A4A4A;
-  --cd:#E8B800;--tw:#2471A3;--clw:#27AE60;
+  --grp-a:#E8B800;--grp-b:#2471A3;--grp-c:#27AE60;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'DM Sans',sans-serif;background:var(--blk);color:var(--wht);min-height:100vh;}
@@ -84,9 +84,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--blk);color:var(--wht);min
   border:2px solid #333;background:transparent;border-radius:4px;cursor:pointer;
   color:var(--muted);transition:all .15s;}
 .prod-btn:hover{border-color:#555;color:var(--wht);}
-.prod-btn.active[data-p="CD"]{border-color:var(--cd);color:var(--cd);background:#E8B80012;}
-.prod-btn.active[data-p="TW"]{border-color:var(--tw);color:var(--tw);background:#2471A312;}
-.prod-btn.active[data-p="CLW"]{border-color:var(--clw);color:var(--clw);background:#27AE6012;}
+.prod-btn.active[data-p="GroupA"]{border-color:var(--grp-a);color:var(--grp-a);background:#E8B80012;}
+.prod-btn.active[data-p="GroupB"]{border-color:var(--grp-b);color:var(--grp-b);background:#2471A312;}
+.prod-btn.active[data-p="GroupC"]{border-color:var(--grp-c);color:var(--grp-c);background:#27AE6012;}
 
 /* ── MATRIX ── */
 .matrix-wrap{overflow-x:auto;}
@@ -131,7 +131,7 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
 <div class="hero">
   <div class="hero-tag">Portfolio Analytics · IFRS 9 · Markov Chain Migration</div>
   <h1>Loan Portfolio<br><em>Provision Variance &amp; ECL</em></h1>
-  <p class="hero-sub">3 products · 27 months (May 2020 – Jul 2022) · CD / TW / CLW · Including COVID period</p>
+  <p class="hero-sub">3 products · 27 months (May 2020 – Jul 2022) · GroupA / GroupB / GroupC · Including COVID period · Amounts shown as an index (total EAD = 100)</p>
   <div class="hero-tags">
     <span class="htag done">✅ Markov Transition Matrix</span>
     <span class="htag done">✅ 12-Month Forward Projection</span>
@@ -143,11 +143,11 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
 
 <div class="stats-bar">
   <div class="stat-cell">
-    <div class="stat-val">10,638<span>B</span></div>
-    <div class="stat-lbl">Total EAD (VND)</div>
+    <div class="stat-val">100<span> idx</span></div>
+    <div class="stat-lbl">Total EAD (index base)</div>
   </div>
   <div class="stat-cell">
-    <div class="stat-val">2,142<span>B</span></div>
+    <div class="stat-val">20.1<span> idx</span></div>
     <div class="stat-lbl">Total ECL (P+I+N)</div>
   </div>
   <div class="stat-cell">
@@ -177,28 +177,27 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
 
   <div class="insight">
     <h3>Markov chain migration model across 6 delinquency states — 27 months including COVID stress period</h3>
-    <p>Monthly balance-weighted transition matrices computed for CD (Credit Card, unsecured), TW (Two-Wheeler, motorbike collateral),
-    and CLW (Cash Loan Working Capital, hybrid). WriteDown states are absorbing.
-    COVID spike visible in Jul–Oct 2021 across all I/P ratio trends — CLW deteriorated earliest (Jun 2021), consistent
-    with working capital/SME borrowers feeling lockdown stress before retail products.
+    <p>Monthly balance-weighted transition matrices computed for GroupA, GroupB,
+    and GroupC. WriteDown states are absorbing.
+    COVID spike visible in Jul–Oct 2021 across all I/P ratio trends — GroupC deteriorated earliest (Jun 2021).
     ECL computed on full outstanding (Principal + Interest + Penalty) using 12-month cumulative PD from T¹².</p>
   </div>
 
   <div class="chart-grid cols3">
     <div class="chart-card">
-      <div class="chart-title">CD — Portfolio Composition Over Time</div>
-      <div class="chart-sub">Principal balance by state (B VND)</div>
-      <div class="chart-wrap tall"><canvas id="compCD"></canvas></div>
+      <div class="chart-title">GroupA — Portfolio Composition Over Time</div>
+      <div class="chart-sub">Principal balance by state (index, total EAD = 100)</div>
+      <div class="chart-wrap tall"><canvas id="compGroupA"></canvas></div>
     </div>
     <div class="chart-card">
-      <div class="chart-title">TW — Portfolio Composition Over Time</div>
-      <div class="chart-sub">Principal balance by state (B VND)</div>
-      <div class="chart-wrap tall"><canvas id="compTW"></canvas></div>
+      <div class="chart-title">GroupB — Portfolio Composition Over Time</div>
+      <div class="chart-sub">Principal balance by state (index, total EAD = 100)</div>
+      <div class="chart-wrap tall"><canvas id="compGroupB"></canvas></div>
     </div>
     <div class="chart-card">
-      <div class="chart-title">CLW — Portfolio Composition Over Time</div>
-      <div class="chart-sub">Principal balance by state (B VND)</div>
-      <div class="chart-wrap tall"><canvas id="compCLW"></canvas></div>
+      <div class="chart-title">GroupC — Portfolio Composition Over Time</div>
+      <div class="chart-sub">Principal balance by state (index, total EAD = 100)</div>
+      <div class="chart-wrap tall"><canvas id="compGroupC"></canvas></div>
     </div>
   </div>
 
@@ -228,9 +227,9 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
   </div>
 
   <div class="prod-sel" id="matrixProdSel">
-    <button class="prod-btn active" data-p="CD" onclick="switchMatrixProd('CD',this)">CD</button>
-    <button class="prod-btn" data-p="TW" onclick="switchMatrixProd('TW',this)">TW</button>
-    <button class="prod-btn" data-p="CLW" onclick="switchMatrixProd('CLW',this)">CLW</button>
+    <button class="prod-btn active" data-p="GroupA" onclick="switchMatrixProd('GroupA',this)">GroupA</button>
+    <button class="prod-btn" data-p="GroupB" onclick="switchMatrixProd('GroupB',this)">GroupB</button>
+    <button class="prod-btn" data-p="GroupC" onclick="switchMatrixProd('GroupC',this)">GroupC</button>
   </div>
 
   <div class="section">
@@ -274,9 +273,9 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
   </div>
 
   <div class="prod-sel">
-    <button class="prod-btn active" data-p="CD" onclick="switchProjProd('CD',this)">CD</button>
-    <button class="prod-btn" data-p="TW" onclick="switchProjProd('TW',this)">TW</button>
-    <button class="prod-btn" data-p="CLW" onclick="switchProjProd('CLW',this)">CLW</button>
+    <button class="prod-btn active" data-p="GroupA" onclick="switchProjProd('GroupA',this)">GroupA</button>
+    <button class="prod-btn" data-p="GroupB" onclick="switchProjProd('GroupB',this)">GroupB</button>
+    <button class="prod-btn" data-p="GroupC" onclick="switchProjProd('GroupC',this)">GroupC</button>
   </div>
 
   <div class="chart-grid cols2">
@@ -304,9 +303,9 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
   <div class="insight red">
     <h3>ECL = PD (T¹²) × LGD × EAD — computed on total outstanding including interest and penalty</h3>
     <p>PD = probability of reaching WriteDown from each IFRS 9 stage within 12 months, derived from T¹².
-    LGD from provision rates: CD=88.3%, TW=84.7%, CLW=93.9% (from internal New WD sheet).
+    LGD from provision rates: GroupA=88.3%, GroupB=84.7%, GroupC=93.9% (from internal provision rates).
     EAD computed twice: Principal only (conservative) and Principal+Interest+Penalty (full exposure).
-    Including I+P adds +137B VND (+6.8%) to total ECL — TW shows largest uplift (+10.1%) due to
+    Including I+P adds +6.8% to total ECL — GroupB shows largest uplift (+10.1%) due to
     high interest concentration in delinquent buckets (12–13% of total balance).</p>
   </div>
 
@@ -332,9 +331,9 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
     <h3>I/P ratios are statistically elevated in months preceding portfolio deterioration</h3>
     <p>For each product, months where balance migrated to a worse bucket were identified.
     The Interest/Principal and Penalty/Principal ratios in those months were compared to stable months.
-    CLW shows the strongest combined signal: interest ratio +36.1% and penalty ratio +33.9% above normal
-    in migration months. For CD, only the penalty signal is significant — interest stays flat because
-    revolving credit accrues interest uniformly regardless of DPD status.
+    GroupC shows the strongest combined signal: interest ratio +36.1% and penalty ratio +33.9% above normal
+    in migration months. For GroupA, only the penalty signal is significant — interest stays flat because
+    interest accrues uniformly regardless of DPD status.
     Practical use: monitor these ratios monthly as an early warning dashboard.</p>
   </div>
 
@@ -365,11 +364,11 @@ footer{text-align:center;padding:24px;font-size:10px;color:#444;
 </footer>
 
 <script>
-const D = {"months": ["2020-05", "2020-06", "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12", "2021-01", "2021-02", "2021-03", "2021-04", "2021-05", "2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07"], "stateLabels": ["Current", "DPD 1-30", "DPD 31-90", "DPD 91-180", "WD New", "WD Aged"], "T1": {"CD": [[0.9128, 0.0789, 0.0016, 0.001, 0.0003, 0.0054], [0.0356, 0.9492, 0.0031, 0.0022, 0.0006, 0.0094], [0.0407, 0.0788, 0.8704, 0.002, 0.0004, 0.0077], [0.0156, 0.0389, 0.0009, 0.9414, 0.0002, 0.003], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]], "TW": [[0.906, 0.0729, 0.0035, 0.0021, 0.0008, 0.0147], [0.0128, 0.954, 0.0069, 0.0063, 0.0014, 0.0187], [0.0154, 0.0659, 0.8933, 0.0073, 0.0012, 0.0169], [0.0085, 0.0477, 0.0016, 0.9305, 0.0011, 0.0106], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]], "CLW": [[0.9257, 0.0553, 0.0022, 0.0021, 0.0007, 0.014], [0.0167, 0.9547, 0.0023, 0.003, 0.0008, 0.0226], [0.0132, 0.0511, 0.9193, 0.0023, 0.0005, 0.0135], [0.0087, 0.0346, 0.0011, 0.9467, 0.0004, 0.0085], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]]}, "T12": {"CD": [[0.426, 0.4687, 0.0127, 0.0115, 0.0004, 0.0806], [0.214, 0.6474, 0.0162, 0.0162, 0.0005, 0.1057], [0.2295, 0.4626, 0.1975, 0.0156, 0.0004, 0.0943], [0.1366, 0.3118, 0.0088, 0.4888, 0.0003, 0.0537], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]], "TW": [[0.3371, 0.4238, 0.0285, 0.0265, 0.0009, 0.1832], [0.0773, 0.6309, 0.0384, 0.0431, 0.001, 0.2093], [0.0868, 0.3939, 0.2738, 0.0475, 0.001, 0.1971], [0.0625, 0.333, 0.019, 0.434, 0.001, 0.1505], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]], "CLW": [[0.4297, 0.3532, 0.0153, 0.019, 0.0006, 0.1821], [0.1066, 0.6177, 0.0152, 0.0225, 0.0006, 0.2374], [0.0967, 0.337, 0.3694, 0.0199, 0.0005, 0.1764], [0.0739, 0.2637, 0.0102, 0.5234, 0.0005, 0.1283], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]]}, "lgd": {"CD": 0.883, "TW": 0.847, "CLW": 0.939}, "monthlyIP": {"CD": [0.65, 0.733, 0.86, 0.916, 0.916, 0.964, 0.927, 0.995, 0.953, 0.865, 0.931, 0.94, 0.96, 0.999, 1.203, 1.543, 1.782, 1.636, 1.456, 1.262, 1.262, 1.127, 1.209, 1.191, 1.231, 1.242, 1.242], "TW": [3.557, 3.646, 3.889, 4.028, 4.033, 4.217, 4.163, 4.177, 3.963, 3.769, 4.004, 3.95, 4.12, 4.239, 4.768, 5.59, 6.257, 6.424, 6.306, 6.001, 6.001, 5.274, 5.508, 5.426, 5.555, 6.001, 6.001], "CLW": [4.431, 4.41, 4.583, 4.705, 4.789, 5.038, 5.117, 5.145, 4.908, 4.706, 4.695, 4.567, 4.556, 6.521, 6.224, 5.834, 5.45, 4.906, 4.371, 4.184, 4.184, 3.929, 4.223, 4.281, 4.463, 4.184, 4.184]}, "monthlyComp": {"CD": {"S0_Current": [1511.36, 1148.87, 1141.75, 1255.6, 1496.9, 1314.77, 1581.33, 1345.26, 1787.35, 1966.47, 1501.37, 1522.22, 1771.88, 1371.75, 744.93, 457.07, 800.78, 1777.04, 1974.58, 2277.77, 2277.77, 1315.47, 1548.1, 1797.68, 1756.04, 2374.65, 2374.65], "S1_DPD1_30": [4412.32, 4066.26, 3490.91, 3221.97, 3154.82, 3315.06, 3314.33, 3590.6, 3620.46, 4050.07, 4429.04, 4396.37, 4315.69, 4433.19, 4153.76, 3349.34, 2512.24, 2194.56, 2854.33, 3611.05, 3611.05, 5334.1, 4942.73, 4772.82, 4761.44, 3644.43, 3644.43], "S2_DPD31_90": [57.22, 49.57, 39.97, 34.96, 29.75, 29.17, 30.03, 31.87, 32.13, 37.6, 44.69, 43.41, 40.46, 43.23, 50.93, 109.25, 157.96, 80.76, 37.34, 31.11, 31.11, 241.39, 282.46, 81.55, 59.15, 31.23, 31.23], "S3_DPD91_180": [54.99, 59.79, 64.46, 59.52, 53.42, 43.99, 38.92, 35.96, 36.02, 38.18, 39.47, 43.3, 50.53, 53.4, 56.66, 56.4, 65.63, 94.53, 106.67, 90.79, 90.79, 39.43, 54.25, 90.06, 122.29, 90.79, 90.79], "S4_WD_New": [13.71, 13.31, 17.46, 18.6, 19.42, 20.5, 14.92, 13.98, 11.73, 10.45, 11.1, 11.7, 13.04, 11.87, 15.1, 20.59, 15.54, 18.69, 19.61, 22.5, 22.5, 31.34, 13.36, 8.96, 11.16, 22.5, 22.5], "S5_WD_Aged": [109.93, 122.36, 135.03, 152.55, 169.85, 188.45, 207.21, 220.55, 233.16, 242.82, 252.43, 261.8, 272.71, 284.33, 295.89, 311.25, 330.84, 345.34, 362.01, 380.24, 380.24, 434.35, 463.5, 473.82, 480.54, 380.24, 380.24]}, "TW": {"S0_Current": [139.6, 129.32, 137.35, 162.83, 200.32, 180.14, 196.83, 253.68, 383.5, 314.35, 217.22, 234.33, 213.67, 144.85, 88.9, 41.95, 87.17, 220.83, 269.6, 346.04, 346.04, 228.12, 219.34, 257.25, 237.44, 346.04, 346.04], "S1_DPD1_30": [1629.89, 1516.11, 1391.89, 1293.17, 1230.98, 1207.23, 1186.43, 1179.7, 1236.72, 1418.59, 1503.74, 1503.23, 1513.02, 1497.43, 1406.95, 1216.28, 963.58, 860.87, 914.33, 1005.4, 1005.4, 1518.59, 1526.95, 1539.77, 1574.73, 1005.4, 1005.4], "S2_DPD31_90": [75.22, 64.94, 53.41, 47.63, 41.54, 40.12, 35.26, 31.96, 30.59, 31.18, 35.72, 37.24, 35.53, 39.89, 57.44, 137.72, 221.92, 135.54, 51.81, 35.21, 35.21, 57.17, 69.64, 64.94, 59.72, 35.21, 35.21], "S3_DPD91_180": [66.8, 68.64, 71.27, 67.36, 58.43, 48.06, 43.07, 37.93, 34.38, 32.21, 29.09, 28.33, 32.25, 35.24, 41.71, 46.47, 66.85, 134.05, 174.51, 150.63, 150.63, 40.29, 37.51, 54.6, 70.7, 150.63, 150.63], "S4_WD_New": [18.29, 18.76, 19.27, 18.09, 21.84, 20.98, 14.92, 14.53, 11.35, 11.03, 9.82, 8.38, 8.59, 7.66, 7.26, 14.24, 11.53, 13.29, 18.48, 28.8, 28.8, 51.05, 15.5, 6.64, 11.79, 28.8, 28.8], "S5_WD_Aged": [114.45, 129.87, 147.05, 164.05, 178.44, 197.08, 213.6, 223.98, 234.76, 242.14, 249.16, 254.77, 259.81, 265.26, 271.5, 278.64, 291.55, 300.68, 310.7, 325.94, 325.94, 405.43, 447.14, 452.57, 449.99, 325.94, 325.94]}, "CLW": {"S0_Current": [50.49, 59.18, 53.85, 48.81, 27.82, 28.58, 31.44, 62.68, 163.5, 96.84, 150.41, 150.1, 152.68, 97.2, 130.02, 166.45, 184.03, 320.16, 375.87, 401.26, 401.26, 186.53, 298.87, 295.85, 340.92, 401.26, 401.26], "S1_DPD1_30": [649.95, 647.12, 652.51, 649.56, 645.04, 615.0, 590.04, 566.3, 575.95, 688.15, 718.01, 790.99, 853.48, 321.98, 374.55, 446.99, 547.51, 669.19, 925.05, 1210.57, 1210.57, 1812.71, 1829.78, 1963.24, 2059.46, 1210.57, 1210.57], "S2_DPD31_90": [31.28, 26.15, 22.92, 26.08, 25.55, 23.96, 21.66, 18.71, 17.68, 19.05, 20.25, 19.99, 20.81, 14.41, 16.38, 28.35, 43.54, 37.8, 27.93, 34.76, 34.76, 79.78, 111.81, 117.88, 127.96, 34.76, 34.76], "S3_DPD91_180": [29.42, 31.03, 33.23, 32.14, 29.09, 28.37, 28.54, 27.97, 24.96, 23.28, 20.16, 19.9, 21.09, 19.22, 18.25, 17.53, 19.55, 30.95, 41.82, 44.16, 44.16, 41.16, 55.5, 88.72, 124.67, 44.16, 44.16], "S4_WD_New": [8.9, 9.38, 8.81, 8.83, 11.7, 10.55, 8.11, 8.77, 9.31, 8.62, 7.97, 6.64, 6.51, 5.5, 6.14, 6.27, 5.72, 5.04, 5.92, 7.76, 7.76, 15.73, 11.27, 9.42, 19.19, 7.76, 7.76], "S5_WD_Aged": [100.67, 108.41, 116.93, 124.91, 132.61, 143.47, 152.61, 159.67, 167.56, 175.51, 182.79, 189.11, 194.4, 199.48, 204.27, 210.03, 215.57, 220.31, 224.05, 228.57, 228.57, 247.2, 261.88, 271.36, 280.0, 228.57, 228.57]}}, "ecl": {"CD": [{"state": "Current", "ead_p": 2374.65, "ead_t": 2379.89, "pd": 8.1, "lgd": 0.883, "ecl_p": 169.85, "ecl_t": 170.22}, {"state": "DPD 1-30", "ead_p": 3644.43, "ead_t": 3666.76, "pd": 10.61, "lgd": 0.883, "ecl_p": 341.55, "ecl_t": 343.65}, {"state": "DPD 31-90", "ead_p": 31.23, "ead_t": 33.47, "pd": 9.47, "lgd": 0.883, "ecl_p": 2.61, "ecl_t": 2.8}, {"state": "DPD 91-180", "ead_p": 90.79, "ead_t": 102.14, "pd": 5.4, "lgd": 0.883, "ecl_p": 4.33, "ecl_t": 4.87}, {"state": "WD New", "ead_p": 22.5, "ead_t": 25.42, "pd": 100.0, "lgd": 0.883, "ecl_p": 19.87, "ecl_t": 22.45}, {"state": "WD Aged", "ead_p": 380.24, "ead_t": 417.44, "pd": 100.0, "lgd": 0.883, "ecl_p": 335.75, "ecl_t": 368.6}], "TW": [{"state": "Current", "ead_p": 346.04, "ead_t": 352.01, "pd": 18.41, "lgd": 0.847, "ecl_p": 53.96, "ecl_t": 54.89}, {"state": "DPD 1-30", "ead_p": 1005.4, "ead_t": 1025.96, "pd": 21.03, "lgd": 0.847, "ecl_p": 179.11, "ecl_t": 182.77}, {"state": "DPD 31-90", "ead_p": 35.21, "ead_t": 38.5, "pd": 19.81, "lgd": 0.847, "ecl_p": 5.91, "ecl_t": 6.46}, {"state": "DPD 91-180", "ead_p": 150.63, "ead_t": 178.1, "pd": 15.14, "lgd": 0.847, "ecl_p": 19.32, "ecl_t": 22.85}, {"state": "WD New", "ead_p": 28.8, "ead_t": 33.9, "pd": 100.0, "lgd": 0.847, "ecl_p": 24.4, "ecl_t": 28.72}, {"state": "WD Aged", "ead_p": 325.94, "ead_t": 377.08, "pd": 100.0, "lgd": 0.847, "ecl_p": 276.07, "ecl_t": 319.39}], "CLW": [{"state": "Current", "ead_p": 401.26, "ead_t": 409.11, "pd": 18.27, "lgd": 0.939, "ecl_p": 68.85, "ecl_t": 70.19}, {"state": "DPD 1-30", "ead_p": 1210.57, "ead_t": 1237.74, "pd": 23.8, "lgd": 0.939, "ecl_p": 270.5, "ecl_t": 276.58}, {"state": "DPD 31-90", "ead_p": 34.76, "ead_t": 38.28, "pd": 17.7, "lgd": 0.939, "ecl_p": 5.78, "ecl_t": 6.36}, {"state": "DPD 91-180", "ead_p": 44.16, "ead_t": 51.55, "pd": 12.87, "lgd": 0.939, "ecl_p": 5.34, "ecl_t": 6.23}, {"state": "WD New", "ead_p": 7.76, "ead_t": 9.05, "pd": 100.0, "lgd": 0.939, "ecl_p": 7.29, "ecl_t": 8.5}, {"state": "WD Aged", "ead_p": 228.57, "ead_t": 261.98, "pd": 100.0, "lgd": 0.939, "ecl_p": 214.63, "ecl_t": 246.0}]}, "penConc": {"CD": {"labels": ["Current", "DPD 1-30", "DPD 31-90", "DPD 91-180", "WD New", "WD Aged"], "pri_pct": [99.8, 99.5, 95.1, 90.9, 90.0, 91.1], "int_pct": [0.2, 0.4, 2.3, 3.8, 4.1, 3.4], "pen_pct": [0.0, 0.2, 2.6, 5.3, 5.9, 5.4]}, "TW": {"labels": ["Current", "DPD 1-30", "DPD 31-90", "DPD 91-180", "WD New", "WD Aged"], "pri_pct": [98.3, 98.0, 90.8, 86.0, 85.4, 86.4], "int_pct": [1.7, 2.0, 8.4, 12.3, 12.9, 12.0], "pen_pct": [0.0, 0.0, 0.8, 1.8, 1.7, 1.6]}, "CLW": {"labels": ["Current", "DPD 1-30", "DPD 31-90", "DPD 91-180", "WD New", "WD Aged"], "pri_pct": [98.2, 97.8, 90.6, 86.9, 86.7, 87.3], "int_pct": [1.8, 2.2, 8.8, 11.8, 11.9, 11.2], "pen_pct": [0.0, 0.0, 0.6, 1.3, 1.4, 1.4]}}, "totals": {"CD": {"ead_p": 6543.8, "ead_t": 6625.1, "ecl_p": 873.96, "ecl_t": 912.59}, "TW": {"ead_p": 1892.0, "ead_t": 2005.6, "ecl_p": 558.77, "ecl_t": 615.08}, "CLW": {"ead_p": 1927.1, "ead_t": 2007.7, "ecl_p": 572.39, "ecl_t": 613.86}}, "earlyWarning": {"CD": {"pen_before": 2.53, "pen_stable": 2.24, "int_before": 1.63, "int_stable": 2.05, "pen_lift": 13.2, "int_lift": -20.0}, "TW": {"pen_before": 0.79, "pen_stable": 0.63, "int_before": 7.28, "int_stable": 6.23, "pen_lift": 25.6, "int_lift": 16.9}, "CLW": {"pen_before": 0.71, "pen_stable": 0.53, "int_before": 8.45, "int_stable": 6.21, "pen_lift": 33.9, "int_lift": 36.1}}};
+const D = {"months":["2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07"],"stateLabels":["Current","DPD 1-30","DPD 31-90","DPD 91-180","WD New","WD Aged"],"T1":{"GroupA":[[0.9128,0.0789,0.0016,0.001,0.0003,0.0054],[0.0356,0.9492,0.0031,0.0022,0.0006,0.0094],[0.0407,0.0788,0.8704,0.002,0.0004,0.0077],[0.0156,0.0389,0.0009,0.9414,0.0002,0.003],[0.0,0.0,0.0,0.0,0.0,1.0],[0.0,0.0,0.0,0.0,0.0,1.0]],"GroupB":[[0.906,0.0729,0.0035,0.0021,0.0008,0.0147],[0.0128,0.954,0.0069,0.0063,0.0014,0.0187],[0.0154,0.0659,0.8933,0.0073,0.0012,0.0169],[0.0085,0.0477,0.0016,0.9305,0.0011,0.0106],[0.0,0.0,0.0,0.0,0.0,1.0],[0.0,0.0,0.0,0.0,0.0,1.0]],"GroupC":[[0.9257,0.0553,0.0022,0.0021,0.0007,0.014],[0.0167,0.9547,0.0023,0.003,0.0008,0.0226],[0.0132,0.0511,0.9193,0.0023,0.0005,0.0135],[0.0087,0.0346,0.0011,0.9467,0.0004,0.0085],[0.0,0.0,0.0,0.0,0.0,1.0],[0.0,0.0,0.0,0.0,0.0,1.0]]},"T12":{"GroupA":[[0.426,0.4687,0.0127,0.0115,0.0004,0.0806],[0.214,0.6474,0.0162,0.0162,0.0005,0.1057],[0.2295,0.4626,0.1975,0.0156,0.0004,0.0943],[0.1366,0.3118,0.0088,0.4888,0.0003,0.0537],[0.0,0.0,0.0,0.0,0.0,1.0],[0.0,0.0,0.0,0.0,0.0,1.0]],"GroupB":[[0.3371,0.4238,0.0285,0.0265,0.0009,0.1832],[0.0773,0.6309,0.0384,0.0431,0.001,0.2093],[0.0868,0.3939,0.2738,0.0475,0.001,0.1971],[0.0625,0.333,0.019,0.434,0.001,0.1505],[0.0,0.0,0.0,0.0,0.0,1.0],[0.0,0.0,0.0,0.0,0.0,1.0]],"GroupC":[[0.4297,0.3532,0.0153,0.019,0.0006,0.1821],[0.1066,0.6177,0.0152,0.0225,0.0006,0.2374],[0.0967,0.337,0.3694,0.0199,0.0005,0.1764],[0.0739,0.2637,0.0102,0.5234,0.0005,0.1283],[0.0,0.0,0.0,0.0,0.0,1.0],[0.0,0.0,0.0,0.0,0.0,1.0]]},"lgd":{"GroupA":0.883,"GroupB":0.847,"GroupC":0.939},"monthlyIP":{"GroupA":[0.65,0.733,0.86,0.916,0.916,0.964,0.927,0.995,0.953,0.865,0.931,0.94,0.96,0.999,1.203,1.543,1.782,1.636,1.456,1.262,1.262,1.127,1.209,1.191,1.231,1.242,1.242],"GroupB":[3.557,3.646,3.889,4.028,4.033,4.217,4.163,4.177,3.963,3.769,4.004,3.95,4.12,4.239,4.768,5.59,6.257,6.424,6.306,6.001,6.001,5.274,5.508,5.426,5.555,6.001,6.001],"GroupC":[4.431,4.41,4.583,4.705,4.789,5.038,5.117,5.145,4.908,4.706,4.695,4.567,4.556,6.521,6.224,5.834,5.45,4.906,4.371,4.184,4.184,3.929,4.223,4.281,4.463,4.184,4.184]},"monthlyComp":{"GroupA":{"S0_Current":[14.20665,10.79927,10.73235,11.80253,14.07072,12.35872,14.86436,12.64532,16.80093,18.48464,14.11274,14.30873,16.65551,12.89433,7.00227,4.29642,7.52726,16.70402,18.56087,21.41083,21.41083,12.3653,14.552,16.89803,16.50662,22.3215,22.3215],"S1_DPD1_30":[41.47541,38.22248,32.81424,30.28623,29.65502,31.16126,31.1544,33.75132,34.032,38.07029,41.63258,41.32548,40.5671,41.67159,39.04497,31.48349,23.61483,20.62867,26.83044,33.94354,33.94354,50.14006,46.46122,44.86408,44.75711,34.25731,34.25731],"S2_DPD31_90":[0.53786,0.46595,0.37571,0.32862,0.27965,0.2742,0.28228,0.29958,0.30202,0.35344,0.42008,0.40805,0.38032,0.40636,0.47874,1.02694,1.48481,0.75914,0.35099,0.29243,0.29243,2.26904,2.6551,0.76656,0.556,0.29356,0.29356],"S3_DPD91_180":[0.5169,0.56202,0.60592,0.55948,0.50214,0.4135,0.36584,0.33802,0.33858,0.35889,0.37101,0.40702,0.47498,0.50196,0.5326,0.53015,0.61692,0.88857,1.00269,0.85342,0.85342,0.37064,0.50995,0.84656,1.14951,0.85342,0.85342],"S4_WD_New":[0.12887,0.12511,0.16412,0.17484,0.18255,0.1927,0.14025,0.13141,0.11026,0.09823,0.10434,0.10998,0.12257,0.11158,0.14194,0.19354,0.14607,0.17568,0.18433,0.2115,0.2115,0.29459,0.12558,0.08422,0.1049,0.2115,0.2115],"S5_WD_Aged":[1.03333,1.15017,1.26927,1.43396,1.59657,1.77141,1.94776,2.07315,2.19168,2.28249,2.37282,2.4609,2.56345,2.67268,2.78134,2.92572,3.10987,3.24616,3.40286,3.57422,3.57422,4.08285,4.35686,4.45387,4.51703,3.57422,3.57422]},"GroupB":{"S0_Current":[1.31223,1.2156,1.29108,1.53059,1.88299,1.6933,1.85018,2.38457,3.60487,2.95486,2.04185,2.20268,2.00848,1.36158,0.83565,0.39433,0.81939,2.07578,2.53422,3.25274,3.25274,2.14431,2.06178,2.41813,2.23191,3.25274,3.25274],"S1_DPD1_30":[15.32082,14.2513,13.08364,12.15568,11.5711,11.34785,11.15233,11.08907,11.62506,13.33462,14.13502,14.13023,14.22225,14.07571,13.2252,11.43292,9.05757,8.0921,8.59462,9.45067,9.45067,14.27461,14.35319,14.4737,14.80232,9.45067,9.45067],"S2_DPD31_90":[0.70706,0.61043,0.50205,0.44772,0.39047,0.37712,0.33144,0.30042,0.28754,0.29309,0.33576,0.35005,0.33398,0.37496,0.53993,1.29456,2.08603,1.27406,0.48701,0.33097,0.33097,0.53739,0.65461,0.61043,0.56136,0.33097,0.33097],"S3_DPD91_180":[0.62791,0.64521,0.66993,0.63318,0.54924,0.45176,0.40485,0.35654,0.32317,0.30277,0.27344,0.2663,0.30315,0.33125,0.39207,0.43681,0.62838,1.26006,1.64038,1.41591,1.41591,0.37872,0.35259,0.51324,0.66457,1.41591,1.41591],"S4_WD_New":[0.17192,0.17634,0.18114,0.17004,0.20529,0.19721,0.14025,0.13658,0.10669,0.10368,0.09231,0.07877,0.08075,0.072,0.06824,0.13385,0.10838,0.12492,0.17371,0.27072,0.27072,0.47987,0.1457,0.06242,0.11082,0.27072,0.27072],"S5_WD_Aged":[1.07582,1.22077,1.38226,1.54206,1.67732,1.85253,2.00782,2.10539,2.20672,2.27609,2.34208,2.39482,2.44219,2.49342,2.55208,2.61919,2.74054,2.82636,2.92055,3.06381,3.06381,3.81101,4.20308,4.25412,4.22987,3.06381,3.06381]},"GroupC":{"S0_Current":[0.4746,0.55629,0.50619,0.45881,0.26151,0.26865,0.29553,0.58919,1.53689,0.91029,1.41384,1.41093,1.43518,0.91367,1.22218,1.56461,1.72987,3.00948,3.53314,3.77181,3.77181,1.75337,2.80935,2.78096,3.20462,3.77181,3.77181],"S1_DPD1_30":[6.10947,6.08287,6.13354,6.10581,6.06332,5.78094,5.54632,5.32317,5.41388,6.46855,6.74923,7.43523,8.02263,3.02658,3.52074,4.20167,5.14654,6.29033,8.69539,11.37925,11.37925,17.03931,17.19977,18.45428,19.35874,11.37925,11.37925],"S2_DPD31_90":[0.29403,0.24581,0.21545,0.24515,0.24017,0.22522,0.2036,0.17587,0.16619,0.17907,0.19035,0.1879,0.19561,0.13545,0.15397,0.26649,0.40927,0.35532,0.26254,0.32674,0.32674,0.74992,1.051,1.10806,1.20281,0.32674,0.32674],"S3_DPD91_180":[0.27655,0.29168,0.31236,0.30211,0.27344,0.26668,0.26827,0.26292,0.23462,0.21883,0.1895,0.18706,0.19824,0.18067,0.17155,0.16478,0.18377,0.29093,0.3931,0.4151,0.4151,0.3869,0.52169,0.83396,1.17189,0.4151,0.4151],"S4_WD_New":[0.08366,0.08817,0.08281,0.083,0.10998,0.09917,0.07623,0.08244,0.08751,0.08103,0.07492,0.06242,0.06119,0.0517,0.05772,0.05894,0.05377,0.04738,0.05565,0.07294,0.07294,0.14786,0.10594,0.08855,0.18038,0.07294,0.07294],"S5_WD_Aged":[0.94629,1.01904,1.09913,1.17414,1.24652,1.34861,1.43452,1.50088,1.57505,1.64978,1.71821,1.77762,1.82734,1.87509,1.92012,1.97426,2.02634,2.07089,2.10605,2.14854,2.14854,2.32366,2.46165,2.55076,2.63197,2.14854,2.14854]}},"ecl":{"GroupA":[{"state":"Current","ead_p":22.3215,"ead_t":22.37075,"pd":8.1,"lgd":0.883,"ecl_p":1.59657,"ecl_t":1.60005},{"state":"DPD 1-30","ead_p":34.25731,"ead_t":34.46721,"pd":10.61,"lgd":0.883,"ecl_p":3.21054,"ecl_t":3.23028},{"state":"DPD 31-90","ead_p":0.29356,"ead_t":0.31461,"pd":9.47,"lgd":0.883,"ecl_p":0.02453,"ecl_t":0.02632},{"state":"DPD 91-180","ead_p":0.85342,"ead_t":0.96011,"pd":5.4,"lgd":0.883,"ecl_p":0.0407,"ecl_t":0.04578},{"state":"WD New","ead_p":0.2115,"ead_t":0.23895,"pd":100.0,"lgd":0.883,"ecl_p":0.18678,"ecl_t":0.21103},{"state":"WD Aged","ead_p":3.57422,"ead_t":3.9239,"pd":100.0,"lgd":0.883,"ecl_p":3.15602,"ecl_t":3.46481}],"GroupB":[{"state":"Current","ead_p":3.25274,"ead_t":3.30886,"pd":18.41,"lgd":0.847,"ecl_p":0.50722,"ecl_t":0.51596},{"state":"DPD 1-30","ead_p":9.45067,"ead_t":9.64393,"pd":21.03,"lgd":0.847,"ecl_p":1.68362,"ecl_t":1.71802},{"state":"DPD 31-90","ead_p":0.33097,"ead_t":0.3619,"pd":19.81,"lgd":0.847,"ecl_p":0.05555,"ecl_t":0.06072},{"state":"DPD 91-180","ead_p":1.41591,"ead_t":1.67412,"pd":15.14,"lgd":0.847,"ecl_p":0.18161,"ecl_t":0.21479},{"state":"WD New","ead_p":0.27072,"ead_t":0.31866,"pd":100.0,"lgd":0.847,"ecl_p":0.22936,"ecl_t":0.26997},{"state":"WD Aged","ead_p":3.06381,"ead_t":3.54452,"pd":100.0,"lgd":0.847,"ecl_p":2.59503,"ecl_t":3.00224}],"GroupC":[{"state":"Current","ead_p":3.77181,"ead_t":3.8456,"pd":18.27,"lgd":0.939,"ecl_p":0.64718,"ecl_t":0.65978},{"state":"DPD 1-30","ead_p":11.37925,"ead_t":11.63464,"pd":23.8,"lgd":0.939,"ecl_p":2.54268,"ecl_t":2.59983},{"state":"DPD 31-90","ead_p":0.32674,"ead_t":0.35983,"pd":17.7,"lgd":0.939,"ecl_p":0.05433,"ecl_t":0.05978},{"state":"DPD 91-180","ead_p":0.4151,"ead_t":0.48457,"pd":12.87,"lgd":0.939,"ecl_p":0.0502,"ecl_t":0.05856},{"state":"WD New","ead_p":0.07294,"ead_t":0.08507,"pd":100.0,"lgd":0.939,"ecl_p":0.06853,"ecl_t":0.0799},{"state":"WD Aged","ead_p":2.14854,"ead_t":2.46259,"pd":100.0,"lgd":0.939,"ecl_p":2.0175,"ecl_t":2.31238}]},"penConc":{"GroupA":{"labels":["Current","DPD 1-30","DPD 31-90","DPD 91-180","WD New","WD Aged"],"pri_pct":[99.8,99.5,95.1,90.9,90.0,91.1],"int_pct":[0.2,0.4,2.3,3.8,4.1,3.4],"pen_pct":[0.0,0.2,2.6,5.3,5.9,5.4]},"GroupB":{"labels":["Current","DPD 1-30","DPD 31-90","DPD 91-180","WD New","WD Aged"],"pri_pct":[98.3,98.0,90.8,86.0,85.4,86.4],"int_pct":[1.7,2.0,8.4,12.3,12.9,12.0],"pen_pct":[0.0,0.0,0.8,1.8,1.7,1.6]},"GroupC":{"labels":["Current","DPD 1-30","DPD 31-90","DPD 91-180","WD New","WD Aged"],"pri_pct":[98.2,97.8,90.6,86.9,86.7,87.3],"int_pct":[1.8,2.2,8.8,11.8,11.9,11.2],"pen_pct":[0.0,0.0,0.6,1.3,1.4,1.4]}},"totals":{"GroupA":{"ead_p":61.51113,"ead_t":62.27534,"ecl_p":8.21515,"ecl_t":8.57826},"GroupB":{"ead_p":17.78463,"ead_t":18.85246,"ecl_p":5.25239,"ecl_t":5.7817},"GroupC":{"ead_p":18.11457,"ead_t":18.8722,"ecl_p":5.38041,"ecl_t":5.77023}},"earlyWarning":{"GroupA":{"pen_before":2.53,"pen_stable":2.24,"int_before":1.63,"int_stable":2.05,"pen_lift":13.2,"int_lift":-20.0},"GroupB":{"pen_before":0.79,"pen_stable":0.63,"int_before":7.28,"int_stable":6.23,"pen_lift":25.6,"int_lift":16.9},"GroupC":{"pen_before":0.71,"pen_stable":0.53,"int_before":8.45,"int_stable":6.21,"pen_lift":33.9,"int_lift":36.1}}};
 const SL = D.stateLabels;
-const PRODS = ['CD','TW','CLW'];
+const PRODS = ['GroupA','GroupB','GroupC'];
 const SCOLS = ['#2471A3','#27AE60','#E67E22','#C0392B','#8E44AD','#4A4A4A'];
-const PCOLS = {'CD':'#E8B800','TW':'#2471A3','CLW':'#27AE60'};
+const PCOLS = {'GroupA':'#E8B800','GroupB':'#2471A3','GroupC':'#27AE60'};
 const font = {family:'DM Sans',size:10};
 const grd  = {color:'#1A1A1A'};
 
@@ -456,7 +455,7 @@ function renderHeatmap(canvasId, mat, isT12){
 // Fix comp data access
 function makeCompCharts(){
   const SKEYS = ['S0_Current','S1_DPD1_30','S2_DPD31_90','S3_DPD91_180','S4_WD_New','S5_WD_Aged'];
-  ['CD','TW','CLW'].forEach((p,pi)=>{
+  ['GroupA','GroupB','GroupC'].forEach((p,pi)=>{
     const comp = D.monthlyComp[p];
     const ctx = document.getElementById('comp'+p).getContext('2d');
     new Chart(ctx,{
@@ -472,7 +471,7 @@ function makeCompCharts(){
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{position:'bottom',labels:{font:{family:'DM Sans',size:9},color:'#999',boxWidth:10,padding:8}}},
         scales:{x:{stacked:true,ticks:{font,color:'#555',maxRotation:45,maxTicksLimit:8},grid:grd},
-                y:{stacked:true,ticks:{font,color:'#999',callback:v=>v+'B'},grid:grd}}}
+                y:{stacked:true,ticks:{font,color:'#999',callback:v=>v},grid:grd}}}
     });
   });
 }
@@ -510,7 +509,7 @@ new Chart(document.getElementById('eclBar').getContext('2d'),{
 });
 
 // ── MATRIX PAGE ──
-let curMatProd = 'CD';
+let curMatProd = 'GroupA';
 function switchMatrixProd(p, btn){
   curMatProd = p;
   document.querySelectorAll('#matrixProdSel .prod-btn').forEach(b=>b.classList.remove('active'));
@@ -578,7 +577,7 @@ new Chart(document.getElementById('wdProb').getContext('2d'),{
 });
 
 // ── PROJECTION PAGE ──
-let curProjProd='CD';
+let curProjProd='GroupA';
 let projCharts={};
 
 function buildProjData(prod){
@@ -622,7 +621,7 @@ function renderProjCharts(p){
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{position:'top',labels:{font,color:'#999',boxWidth:12}}},
       scales:{x:{ticks:{font,color:'#999'},grid:grd},
-              y:{ticks:{font,color:'#999',callback:v=>v+'B'},grid:grd}}}
+              y:{ticks:{font,color:'#999',callback:v=>v},grid:grd}}}
   });
 
   // Line: all 12 months
@@ -637,7 +636,7 @@ function renderProjCharts(p){
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{position:'top',labels:{font,color:'#999',boxWidth:12}}},
       scales:{x:{ticks:{font,color:'#999'},grid:grd},
-              y:{ticks:{font,color:'#999',callback:v=>v+'B'},grid:grd}}}
+              y:{ticks:{font,color:'#999',callback:v=>v},grid:grd}}}
   });
 }
 
@@ -654,7 +653,7 @@ new Chart(document.getElementById('projWD').getContext('2d'),{
   options:{responsive:true,maintainAspectRatio:false,
     plugins:{legend:{position:'top',labels:{font,color:'#999',boxWidth:12}}},
     scales:{x:{ticks:{font,color:'#999'},grid:grd},
-            y:{ticks:{font,color:'#999',callback:v=>v+'B'},grid:grd}}}
+            y:{ticks:{font,color:'#999',callback:v=>v},grid:grd}}}
 });
 
 // ── ECL PAGE ──
@@ -665,7 +664,7 @@ function buildEclTables(){
     const tot=D.totals[p];
     const delta=tot.ecl_t-tot.ecl_p;
     let html=`<div class="section">
-      <div class="sec-title">${p} — EAD=${tot.ead_t.toFixed(1)}B VND · ECL(P+I+N)=${tot.ecl_t.toFixed(2)}B · Coverage=${(tot.ecl_t/tot.ead_t*100).toFixed(1)}% · LGD=${(D.lgd[p]*100).toFixed(1)}%</div>
+      <div class="sec-title">${p} — EAD=${tot.ead_t.toFixed(2)} idx · ECL(P+I+N)=${tot.ecl_t.toFixed(2)} idx · Coverage=${(tot.ecl_t/tot.ead_t*100).toFixed(1)}% · LGD=${(D.lgd[p]*100).toFixed(1)}%</div>
       <table class="ecl-table">
         <thead><tr>
           <th>State</th><th>EAD Principal</th><th>EAD Total</th>
@@ -675,16 +674,16 @@ function buildEclTables(){
       const d=r.ecl_t-r.ecl_p;
       html+=`<tr>
         <td>${r.state}</td>
-        <td>${r.ead_p.toFixed(1)}B</td><td>${r.ead_t.toFixed(1)}B</td>
+        <td>${r.ead_p.toFixed(3)}</td><td>${r.ead_t.toFixed(3)}</td>
         <td>${r.pd.toFixed(1)}%</td>
-        <td>${r.ecl_p.toFixed(2)}B</td><td>${r.ecl_t.toFixed(2)}B</td>
-        <td style="color:${d>0.1?'#E74C3C':'#999'}">${d>0.01?'+'+d.toFixed(2)+'B':'—'}</td>
+        <td>${r.ecl_p.toFixed(3)}</td><td>${r.ecl_t.toFixed(3)}</td>
+        <td style="color:${d>0.1?'#E74C3C':'#999'}">${d>0.01?'+'+d.toFixed(3):'—'}</td>
       </tr>`;
     });
     html+=`</tbody><tfoot><tr class="total-row">
-      <td>TOTAL</td><td>${tot.ead_p.toFixed(1)}B</td><td>${tot.ead_t.toFixed(1)}B</td>
-      <td>—</td><td>${tot.ecl_p.toFixed(2)}B</td><td>${tot.ecl_t.toFixed(2)}B</td>
-      <td style="color:#E74C3C">+${delta.toFixed(2)}B (+${(delta/tot.ecl_p*100).toFixed(1)}%)</td>
+      <td>TOTAL</td><td>${tot.ead_p.toFixed(2)}</td><td>${tot.ead_t.toFixed(2)}</td>
+      <td>—</td><td>${tot.ecl_p.toFixed(2)}</td><td>${tot.ecl_t.toFixed(2)}</td>
+      <td style="color:#E74C3C">+${delta.toFixed(2)} idx (+${(delta/tot.ecl_p*100).toFixed(1)}%)</td>
     </tr></tfoot></table></div>`;
     wrap.innerHTML+=html;
   });
@@ -702,7 +701,7 @@ new Chart(document.getElementById('eclComp').getContext('2d'),{
   options:{responsive:true,maintainAspectRatio:false,
     plugins:{legend:{position:'top',labels:{font,color:'#999',boxWidth:12}}},
     scales:{x:{ticks:{font,color:'#999'},grid:grd},
-            y:{ticks:{font,color:'#999',callback:v=>v+'B'},grid:grd}}}
+            y:{ticks:{font,color:'#999',callback:v=>v},grid:grd}}}
 });
 
 // Penalty concentration
@@ -710,7 +709,7 @@ const pcCtx=document.getElementById('penConc').getContext('2d');
 new Chart(pcCtx,{
   type:'bar',
   data:{
-    labels:D.penConc.CD.labels,
+    labels:D.penConc.GroupA.labels,
     datasets:[
       ...PRODS.map(p=>({
         label:`${p} Interest%`,
@@ -828,10 +827,10 @@ new Chart(document.getElementById('ewStrength').getContext('2d'),{
 
 // ── INIT ──
 makeCompCharts();
-renderMatrix('matT1',  D.T1['CD'],  false);
-renderMatrix('matT12', D.T12['CD'], true);
-updateHeatCharts('CD');
-renderProjCharts('CD');
+renderMatrix('matT1',  D.T1['GroupA'],  false);
+renderMatrix('matT12', D.T12['GroupA'], true);
+updateHeatCharts('GroupA');
+renderProjCharts('GroupA');
 buildEclTables();
 buildEwCards();
 </script>
